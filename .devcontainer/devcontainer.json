@@ -1,0 +1,12 @@
+// GitHub Codespaces config: installs deps, seeds the DB and starts both servers in the browser.
+{
+  "name": "FieldBeat",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [5173, 8000],
+  "portsAttributes": {
+    "5173": { "label": "FieldBeat UI", "onAutoForward": "openBrowser" },
+    "8000": { "label": "FieldBeat API" }
+  },
+  "postCreateCommand": "pip install -r backend/requirements.txt && python backend/seed.py && npm --prefix frontend install",
+  "postAttachCommand": "uvicorn main:app --app-dir backend --host 0.0.0.0 --port 8000 & npm --prefix frontend run dev -- --host"
+}

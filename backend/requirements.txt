@@ -1,0 +1,7 @@
+# Python dependencies for the FieldBeat backend; install with pip.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pandas>=2.2
+pydantic>=2.6
+pillow>=10.3
+python-multipart>=0.0.9

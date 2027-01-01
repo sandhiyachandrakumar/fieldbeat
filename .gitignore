@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.db
+backend/uploads/
+e2e/shots/
+.env
+.vite/

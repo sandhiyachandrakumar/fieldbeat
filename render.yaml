@@ -1,0 +1,24 @@
+# Render blueprint: one Docker web service serving API and UI on one URL.
+services:
+  - type: web
+    name: fieldbeat
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/auth/demo-credentials
+    envVars:
+      - key: FIELDBEAT_SECRET
+        generateValue: true
+      - key: FIELDBEAT_DEMO
+        value: "1"
+      # Real owner messages (optional). Leave FIELDBEAT_NOTIFY as mock to
+      # use the built-in demo inbox.
+      - key: FIELDBEAT_NOTIFY
+        value: mock
+      - key: PUBLIC_BASE_URL
+        sync: false
+    # Paid plans only: uncomment to keep visits across restarts.
+    # disk:
+    #   name: fieldbeat-data
+    #   mountPath: /data
+    #   sizeGB: 1
+    # and add env var FIELDBEAT_DB=/data/fieldbeat.db
